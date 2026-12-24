@@ -3,9 +3,7 @@
 
 export const TITLE = "Khalid Belhadj";
 export const DESCRIPTION = "Personal website of Khalid Belhadj";
-export const DEFAULT_LOCATION = "Edinburgh, United Kingdom";
-export const LOCATION_CHANNEL =
-  "https://api.thingspeak.com/channels/2616056/feeds.json?results=1";
+export const LOCATION = "London";
 
 export type Project = {
   name: string;
