@@ -1,0 +1,62 @@
+---
+import type { MarkdownHeading } from "astro";
+import BaseLayout from "./BaseLayout.astro";
+import { formatDate } from "../utils";
+
+interface Props {
+  title: string;
+  date?: Date | undefined;
+  description?: string | undefined;
+  headings: MarkdownHeading[];
+  noindex?: boolean | undefined;
+}
+
+const { title, date, description, headings, noindex } = Astro.props;
+const outline = headings.filter((h) => h.depth === 2);
+---
+
+<BaseLayout title={title} description={description} noindex={noindex}>
+  <div class="article-head">
+    <h1>{title}</h1>
+    {date && <time datetime={date.toISOString()}>{formatDate(date)}</time>}
+  </div>
+
+  {Astro.slots.has("hero") && <div class="article-hero"><slot name="hero" /></div>}
+
+  <div class="article-grid">
+    <nav class="toc" aria-label="Outline">
+      <ul>
+        {outline.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+      </ul>
+    </nav>
+    <article class="article-body"><slot /></article>
+  </div>
+</BaseLayout>
+
+<script>
+  // Mark the last section heading that has scrolled past the top of the page.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>(".toc a")];
+  const targets = links.map((a) =>
+    document.getElementById(decodeURIComponent(a.hash.slice(1))),
+  );
+
+  const update = () => {
+    let current = 0;
+    targets.forEach((t, i) => {
+      if (t && t.getBoundingClientRect().top < 140) current = i;
+    });
+    const atEnd =
+      window.scrollY > 0 &&
+      window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+    if (atEnd) current = links.length - 1;
+    links.forEach((a, i) => {
+      if (i === current) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  };
+
+  if (links.length) {
+    update();
+    addEventListener("scroll", update, { passive: true });
+  }
+</script>

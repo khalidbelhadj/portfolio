@@ -1,0 +1,8 @@
+---
+// A numbered side note. Sits in the right margin on wide screens; on narrow
+// ones, tapping the number opens it in the text. Spans only, so it can live
+// inside a paragraph.
+const id = `note-${crypto.randomUUID().slice(0, 8)}`;
+---
+
+<span class="note-wrap"><input type="checkbox" id={id} class="note-toggle" aria-label="Show side note" /><label for={id} class="note-ref"></label><span class="note"><slot /></span></span>

@@ -1,70 +1,25 @@
 ---
-import "../styles/globals.css";
-import { projects } from "../consts";
 import BaseLayout from "../components/BaseLayout.astro";
+import { getPosts } from "../posts";
+import { formatDate } from "../utils";
+
+// Posts with nothing written in them yet stay off the list.
+const posts = (await getPosts()).filter((p) => p.body?.trim());
 ---
 
 <BaseLayout>
-  <!-- <div class="pt-10">Software developer</div> -->
-
-  <!-- Projects -->
-  <div class="pt-10">
-    <div class="text-sm text-foreground/50">here are some things I've worked on</div>
-    <div class="flex flex-col gap-5 pt-5">
+  <div class="home">
+    <h1 class="sr-only">Writing</h1>
+    {posts.length === 0 && <p class="text-soft">No articles yet.</p>}
+    <ul>
       {
-        projects
-          .sort((a, b) => +b.year - +a.year)
-          .map((p) => (
-            <a href={p.url} target="_blank" class="group flex flex-col group">
-              <div class="flex items-center gap-2">
-                <span class="font-medium group-hover:underline">{p.name}</span>
-                <span class="text-foreground/50">{p.year}</span>
-              </div>
-              <div class="text-foreground/75">{p.description}</div>
-            </a>
-          ))
+        posts.map((p) => (
+          <li>
+            <a href={`/posts/${p.slug}`}>{p.data.title}</a>
+            <time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time>
+          </li>
+        ))
       }
-    </div>
-    <div class="pt-5 text-sm text-foreground/50">
-      and many more... see the rest on <a
-        class="text-blue-500 hover:underline"
-        href="https://www.github.com/khalidbelhadj"
-        target="_blank">github</a
-      >
-    </div>
-  </div>
-
-  <div
-    class="mt-auto pt-10 flex items-center justify-between gap-2 max-sm:flex-col"
-  >
-    <div class="flex items-center gap-3">
-      <a
-        href="/public-key.txt"
-        target="_blank"
-        class="text-sm text-foreground/50 hover:text-foreground"
-      >
-        PGP Public Key
-      </a>
-      <a
-        href="https://www.github.com/khalidbelhadj"
-        target="_blank"
-        class="text-sm text-foreground/50 hover:text-foreground"
-      >
-        GitHub
-      </a>
-      <a
-        href="https://www.linkedin.com/in/khalidbelhadj"
-        target="_blank"
-        class="text-sm text-foreground/50 hover:text-foreground"
-      >
-        LinkedIn
-      </a>
-    </div>
-
-    <div>
-      <div class="text-foreground/50 text-nowrap">
-        &#169; {new Date().getFullYear()} Khalid Belhadj
-      </div>
-    </div>
+    </ul>
   </div>
 </BaseLayout>

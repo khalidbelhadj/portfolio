@@ -1,12 +1,16 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { getCollection, render } from "astro:content";
-import BaseLayout from "../../components/BaseLayout.astro";
+import { render } from "astro:content";
+import ArticleLayout from "../../components/ArticleLayout.astro";
+import Note from "../../components/Note.astro";
+import Cite from "../../components/Cite.astro";
+import { getPosts } from "../../posts";
+import { figures } from "../../components/figures/registry";
 
 export const prerender = true;
 
 export const getStaticPaths = (async () => {
-  const posts = await getCollection("posts");
+  const posts = await getPosts();
   return posts.map((post) => ({
     params: { id: post.slug },
     props: { post },
@@ -14,26 +18,14 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { post } = Astro.props;
-const { Content } = await render(post);
+const { title, date, description, hero } = post.data;
+const { Content, headings } = await render(post);
+
+const Hero = hero ? figures[hero] : undefined;
+if (hero && !Hero) throw new Error(`${post.id}: no figure named "${hero}"`);
 ---
 
-<BaseLayout>
-  <div class="flex flex-col gap-1">
-    <h1 class="pt-10 text-lg font-semibold">
-      {post.data.title}
-    </h1>
-    <span class="text-foreground/50 text-sm">
-      {
-        post.data.date.toLocaleDateString("en-UK", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-        })
-      }
-    </span>
-  </div>
-  <hr class="my-5" />
-  <article class="prose !max-w-full dark:prose-invert">
-    <Content />
-  </article>
-</BaseLayout>
+<ArticleLayout {title} {date} {description} {headings}>
+  {Hero && <Hero slot="hero" />}
+  <Content components={{ Note, Cite, ...figures }} />
+</ArticleLayout>

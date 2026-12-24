@@ -1,0 +1,96 @@
+---
+import { Code } from "astro:components";
+import ArticleLayout from "../components/ArticleLayout.astro";
+import Note from "../components/Note.astro";
+import Cite from "../components/Cite.astro";
+import Figure from "../components/figures/Figure.astro";
+import PrecedenceFigure from "../components/figures/PrecedenceFigure.astro";
+import StackDepthFigure from "../components/figures/StackDepthFigure.astro";
+import { Colours, Shapes } from "../components/figures/KitSheet";
+
+const headings = ["Text", "Side notes", "Interactive figures", "Diagram shapes", "Colours", "Code"].map(
+  (text) => ({ depth: 2, text, slug: text.toLowerCase().replaceAll(" ", "-") }),
+);
+
+const noteExample = `Parsers have handled this since the seventies.<Cite
+  authors="Vaughan Pratt"
+  title="Top down operator precedence"
+  year={1973}
+/>`;
+
+const postExample = `---
+title: "Writing a Programming Language"
+date: 2024-07-30
+hero: PrecedenceFigure
+---
+
+Start writing here.<Note>This goes in the margin.</Note>
+
+<StackDepthFigure />`;
+---
+
+<ArticleLayout title="Components" {headings} noindex>
+  <PrecedenceFigure slot="hero" />
+
+  <p>
+    This page is laid out exactly like an article, so every piece can be judged
+    where it will be used. The figure above is in the opening position: wider than
+    the text, straight after the title.
+  </p>
+
+  <h2 id="text">Text</h2>
+  <p>
+    Body text is Source Serif, in a column of about 75 characters. Links
+    <a href="#side-notes">look like this</a>, with <strong>bold</strong> and
+    <em>italic</em> for emphasis and <code>inline code</code> for names.
+  </p>
+  <h3>A smaller heading</h3>
+  <p>Smaller headings divide a section, and stay out of the outline.</p>
+  <ul>
+    <li>Tokenise the source into numbers and operators.</li>
+    <li>Parse the tokens into a tree.</li>
+    <li>Walk the tree to get a value.</li>
+  </ul>
+  <blockquote>A quotation is set in from the text, with a line beside it.</blockquote>
+
+  <h2 id="side-notes">Side notes</h2>
+  <p>
+    References and asides sit in the right margin, level with the sentence they
+    belong to.<Note>Like this one. On a phone, tap the number to open it.</Note>
+    Precedence parsing has a classic paper, which makes a good test of a
+    citation.<Cite
+      authors="Vaughan Pratt"
+      title="Top down operator precedence"
+      year={1973}
+      url="https://doi.org/10.1145/512927.512931"
+    /> Numbers are assigned automatically, so notes can be added or moved freely.
+  </p>
+
+  <h2 id="interactive-figures">Interactive figures</h2>
+  <p>
+    A figure should make its point before anyone touches it. The control is there
+    to let the reader test the idea. Here, adding more numbers only costs stack
+    space when the additions nest to the right.
+  </p>
+  <StackDepthFigure />
+
+  <h2 id="diagram-shapes">Diagram shapes</h2>
+  <p>
+    Figures are assembled from a few shared shapes. A dashed outline always means
+    the same thing: proposed, or not reached yet.
+  </p>
+  <Figure><Shapes /></Figure>
+
+  <h2 id="colours">Colours</h2>
+  <p>
+    Stone is the default. Colour marks whatever the reader should follow, and
+    tints fill larger areas such as results.
+  </p>
+  <Figure><Colours /></Figure>
+
+  <h2 id="code">Code</h2>
+  <p>A post is an <code>.mdx</code> file. Notes and figures work by name, without imports:</p>
+  <Code code={postExample} lang="mdx" theme="github-light" />
+  <p>A citation takes the authors, title and year, and an optional <code>url</code>:</p>
+  <Code code={noteExample} lang="mdx" theme="github-light" />
+</ArticleLayout>

@@ -11,6 +11,12 @@ export default defineConfig({
   site: "https://khalidbelhadj.com",
   base: "/",
   output: "server",
-  integrations: [mdx(), sitemap(), tailwind(), react()],
+  markdown: { shikiConfig: { theme: "github-light" } },
+  integrations: [
+    mdx(),
+    sitemap({ filter: (page) => !page.includes("/components") }),
+    tailwind(),
+    react(),
+  ],
   adapter: vercel(),
 });

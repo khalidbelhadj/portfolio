@@ -1,32 +1,37 @@
 ---
 import { TITLE, DESCRIPTION } from "../consts";
 import "../styles/globals.css";
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+  noindex?: boolean | undefined;
+}
+
+const { title, description = DESCRIPTION, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${TITLE}` : TITLE;
 ---
 
-<!-- Google Fonts: DM Sans -->
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="generator" content={Astro.generator} />
+  <meta name="theme-color" content="#ffffff" />
+  {noindex && <meta name="robots" content="noindex" />}
 
-<!-- Global Metadata -->
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<meta name="generator" content={Astro.generator} />
-<meta name="theme-color" content="rgb(255, 255, 255)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap"
+    rel="stylesheet"
+  />
 
-<!-- Primary Meta Tags -->
-<title>{TITLE}</title>
-<meta name="title" content={TITLE} />
-<meta name="description" content={DESCRIPTION} />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
 
-<!-- Open Graph / Facebook -->
-<meta property="og:type" content="website" />
-<meta property="og:url" content={Astro.url} />
-<meta property="og:title" content={TITLE} />
-<meta property="og:description" content={DESCRIPTION} />
-
-<!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={TITLE} />
-<meta property="twitter:description" content={DESCRIPTION} />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={Astro.url} />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta name="twitter:card" content="summary" />
+</head>

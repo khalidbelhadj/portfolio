@@ -1,25 +1,26 @@
 ---
 import Head from "./Head.astro";
-import { LOCATION } from "../consts";
+import { TITLE } from "../consts";
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+  noindex?: boolean | undefined;
+}
 ---
 
-<html lang="en" class="bg-background w-dvw overflow-y-auto text-sm">
-  <Head />
-  <body class="w-full">
-    <div
-      class="max-w-screen-sm mx-auto max-md:pb-10 min-h-screen flex flex-col bg-background p-10"
-    >
-      <!-- Header -->
-      <div
-        class="flex gap-2 items-center justify-between text-foreground/50 max-sm:flex-col max-sm:gap-1"
-      >
-        <a href="/" class="hover:text-foreground text-nowrap">Khalid Belhadj</a>
-        <div class="flex items-center gap-3 text-nowrap">
-          <div>Based in {LOCATION}</div>
-        </div>
-      </div>
-
-      <slot />
-    </div>
+<!doctype html>
+<html lang="en">
+  <Head {...Astro.props} />
+  <body>
+    <header class="site-header">
+      <a href="/">{TITLE}</a>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <a href="https://www.github.com/khalidbelhadj">GitHub</a>
+      <a href="https://www.linkedin.com/in/khalidbelhadj">LinkedIn</a>
+      <a href="/public-key.txt">PGP key</a>
+    </footer>
   </body>
 </html>
